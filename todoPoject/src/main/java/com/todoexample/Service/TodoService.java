@@ -8,12 +8,14 @@ public interface TodoService {
 
 	public TodoDto createTodo(TodoDto todoDto);
 
-	public TodoDto getByTodoId(Long getId);
+	//public TodoDto getByTodoId(Long getId);
 
 	public List<TodoDto> getAllTodoData();
 
 	public TodoDto updatedTodo(Long getId, TodoDto todoDto);
 
 	public void deleteTodo(Long getId);
+	
+	public TodoDto getByTodoTitle(String email);
 
 }

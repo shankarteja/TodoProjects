@@ -40,15 +40,16 @@ public class TodoController {
 
 	}
 
-	@GetMapping("{id}")
-	public ResponseEntity<TodoDto> TodoId(@PathVariable("id") Long getId) {
-		log.info("📥 Received GET request for Todo with ID: {}", getId);
-		TodoDto savedTodos = todoServiceImpl.getByTodoId(getId);
-		log.error("❌ Todo not found for ID: {}", getId);
-		log.error("⚠️ Unexpected error while fetching Todo with ID: {}");
-		return new ResponseEntity<TodoDto>(savedTodos, HttpStatus.OK);
-
-	}
+	/*
+	 * @GetMapping("{id}") public ResponseEntity<TodoDto> TodoId(@PathVariable("id")
+	 * Long getId) { log.info("📥 Received GET request for Todo with ID: {}",
+	 * getId); TodoDto savedTodos = todoServiceImpl.getByTodoId(getId);
+	 * log.error("❌ Todo not found for ID: {}", getId);
+	 * log.error("⚠️ Unexpected error while fetching Todo with ID: {}"); return new
+	 * ResponseEntity<TodoDto>(savedTodos, HttpStatus.OK);
+	 * 
+	 * }
+	 */
 
 	@GetMapping
 	public ResponseEntity<List<TodoDto>> GetAllData() {
@@ -73,6 +74,14 @@ public class TodoController {
 		log.info("Received request to delete todo with id: {}", getId);
 		todoServiceImpl.deleteTodo(getId);
 		return ResponseEntity.ok("delete Todo Id successfully ..!" + getId);
+
+	}
+
+	@GetMapping("{todoTitle}")
+	public ResponseEntity<TodoDto> TodogetEmail(@PathVariable("todoTitle") String title) {
+		TodoDto savedTodos = todoServiceImpl.getByTodoTitle(title);
+		log.error("❌ Todo not found for ID: {}", title);
+		return new ResponseEntity<TodoDto>(savedTodos, HttpStatus.OK);
 
 	}
 

@@ -6,7 +6,8 @@ import org.springframework.stereotype.Repository;
 import com.todoexample.Entinty.Todo;
 
 
-@Repository
 public interface TodoRepository extends JpaRepository<Todo, Long> {
+
+	Todo findByTitle(String title);
 
 }

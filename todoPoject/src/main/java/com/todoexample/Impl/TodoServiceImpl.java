@@ -52,15 +52,15 @@ public class TodoServiceImpl implements TodoService {
 		return saveTodo;
 	}
 
-	@Override
-	public TodoDto getByTodoId(Long getId) {
-		log.info("🔍 Received request to fetch Todo by ID: {}", getId);
-		Todo getById = todoRepository.findById(getId)
-				.orElseThrow(() -> new ResourceNotFoundException("Todo Id is not be executed......!"));
-		TodoDto saveTodo = TodoMapping.mapToTodoDto(getById);
-		log.info("📝 Mapped Todo entity to DTO successfully for ID: {}", getId);
-		return saveTodo;
-	}
+	/*
+	 * @Override public TodoDto getByTodoId(Long getId) {
+	 * log.info("🔍 Received request to fetch Todo by ID: {}", getId); Todo getById
+	 * = todoRepository.findById(getId) .orElseThrow(() -> new
+	 * ResourceNotFoundException("Todo Id is not be executed......!")); TodoDto
+	 * saveTodo = TodoMapping.mapToTodoDto(getById);
+	 * log.info("📝 Mapped Todo entity to DTO successfully for ID: {}", getId);
+	 * return saveTodo; }
+	 */
 
 	@Override
 	public List<TodoDto> getAllTodoData() {
@@ -68,8 +68,7 @@ public class TodoServiceImpl implements TodoService {
 		List<Todo> getData = todoRepository.findAll();
 		log.debug("🔍 Retrieved {} Todo entities from the database.", getData.size());
 		log.warn("⚠️ No Todo records found in the database.");
-		List<TodoDto> getDatsAll = getData.stream().map(TodoMapping::mapToTodoDto)
-				.collect(Collectors.toList());
+		List<TodoDto> getDatsAll = getData.stream().map(TodoMapping::mapToTodoDto).collect(Collectors.toList());
 		log.info("✅ Successfully mapped {} Todo entities to DTOs.", getDatsAll.size());
 		return getDatsAll;
 	}
@@ -98,6 +97,15 @@ public class TodoServiceImpl implements TodoService {
 		log.debug("Found todo: {}", deleteTodo);
 		todoRepository.delete(deleteTodo);
 		log.info("Successfully deleted todo with id: {}", getId);
+
+	}
+
+	@Override
+	public TodoDto getByTodoTitle(String title) {
+		log.info("Attempting to delete todo with id: {}", title);
+		Todo TodoEmail = todoRepository.findByTitle(title);
+		log.debug("Found todo: {}", title);
+		return TodoMapping.mapToTodoDto(TodoEmail);
 
 	}
 
